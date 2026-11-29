@@ -462,3 +462,19 @@ footer.rodape a:hover { color: var(--texto); }
 .card-brumorre img { width: 30% !important; height: auto !important; aspect-ratio: 620 / 1102; object-fit: cover; border-radius: 12px; border: 4px solid #2a1145; margin-bottom: -16%; }
 .card-brumorre img:first-child { rotate: -5deg; } .card-brumorre img:last-child { rotate: 5deg; }
 .card-brumorre img:nth-child(2) { position: absolute; left: 50%; bottom: 4%; translate: -50% 0; z-index: 2; width: 34% !important; aspect-ratio: 1; border: 0; border-radius: 0; margin: 0; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(42,17,69,.5)); }
+
+/* --- Convite para testar (página inicial) --- */
+.convite-teste { display: flex; align-items: center; gap: 24px; margin-top: 40px; padding: 24px 28px; border-radius: var(--raio);
+  background: radial-gradient(80% 140% at 0% 50%, rgba(62,224,143,.18), transparent 70%), var(--cartao); border: 1px solid rgba(62,224,143,.28); }
+.convite-icones { display: flex; flex: none; }
+.convite-icones img { width: 48px; height: 48px; border-radius: 13px; border: 2px solid var(--fundo); margin-left: -14px; box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+.convite-icones img:first-child { margin-left: 0; }
+.convite-texto { flex: 1; min-width: 0; }
+.convite-texto h2 { font-size: clamp(1.2rem, 2.2vw, 1.5rem); margin-bottom: 4px; }
+.convite-texto p { margin: 0; color: var(--suave); }
+.convite-teste .botao { flex: none; background: #3ee08f; color: #04261a; }
+.convite-teste .botao:hover { box-shadow: 0 10px 30px rgba(62,224,143,.35); }
+@media (max-width: 760px) {
+  .convite-teste { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px; }
+  .convite-teste .botao { width: 100%; justify-content: center; }
+}
