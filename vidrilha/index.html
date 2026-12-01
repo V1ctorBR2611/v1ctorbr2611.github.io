@@ -46,7 +46,7 @@
             <svg class="icone-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#00f076" d="M3.6 1.8c.3-.2.7-.2 1.1 0L17 8.5 13.5 12z"/><path fill="#ff3a44" d="M17 15.5 4.7 22.6c-.4.2-.8.2-1.1 0L13.5 12z"/><path fill="#ffce00" d="M17 8.5l3.3 1.9c1 .6 1 2.6 0 3.2L17 15.5 13.5 12z"/></svg>
             <span><small>Em breve no</small>Google Play</span>
           </a>
-          <a class="vd-botao vidro" href="#telas"><span>Ver as telas</span></a>
+          <a class="vd-botao vidro" href="#experimente"><span>Experimente aqui</span></a>
         </div>
       </div>
       <div class="vd-heroi-arte" aria-hidden="true">
@@ -76,6 +76,34 @@
     </div>
   </section>
 
+  <!-- ================= Experimente: uma fase de verdade, com as bolinhas do jogo ================= -->
+  <section class="vd-secao vd-experimente" id="experimente" aria-labelledby="vd-exp-titulo">
+    <div class="envolve">
+      <div class="vd-cabeca centro surge">
+        <span class="vd-tipo">Experimente aqui</span>
+        <h2 id="vd-exp-titulo">Separe as <em>cores</em></h2>
+        <p>Toque num tubo para erguer a bolinha de cima e toque em outro para pousá-la. Deixe cada tubo de uma cor só.</p>
+      </div>
+      <div class="vd-bancada surge">
+        <div class="vd-bancada-luz" aria-hidden="true"></div>
+        <div class="vd-tubos" role="group" aria-label="Tubos da fase"></div>
+        <div class="vd-prateleira" aria-hidden="true"></div>
+        <div class="vd-placar">
+          <span class="vd-jogadas" aria-live="polite">0 jogadas</span>
+          <div class="vd-placar-botoes">
+            <button type="button" class="vd-mini vd-desfazer" disabled>Desfazer</button>
+            <button type="button" class="vd-mini vd-nova">Nova fase</button>
+          </div>
+        </div>
+        <div class="vd-vitoria" hidden>
+          <strong>Fase completa!</strong>
+          <span class="vd-vitoria-txt"></span>
+          <button type="button" class="vd-botao vd-de-novo"><span>Jogar outra</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= Cores e desenhos ================= -->
   <section class="vd-secao vd-cores" id="cores">
     <div class="envolve vd-dois">
@@ -83,26 +111,13 @@
         <div class="vd-cabeca surge">
           <span class="vd-tipo">Vidro de verdade</span>
           <h2>Cada cor tem <em>seu desenho</em></h2>
-          <p>Estrela, lua, folha, onda, galáxia… Cada bolinha guarda um miolo desenhado em 3D, que gira com ela. Dá para jogar só pelos desenhos: ótimo para quem é daltônico.</p>
+          <p>Estrela, lua, folha, onda, galáxia… Cada bolinha guarda um miolo desenhado em 3D, que gira com ela. Dá para jogar só pelos desenhos: ótimo para quem é daltônico. Toque numa bolinha para ver o desenho dela.</p>
         </div>
-        <ul class="vd-vitrine surge">
-          <li><img src="img/bolinha-rubi.webp" alt="" loading="lazy"><span>Rubi</span></li>
-          <li><img src="img/bolinha-ambar.webp" alt="" loading="lazy"><span>Âmbar</span></li>
-          <li><img src="img/bolinha-mel.webp" alt="" loading="lazy"><span>Mel</span></li>
-          <li><img src="img/bolinha-lima.webp" alt="" loading="lazy"><span>Lima</span></li>
-          <li><img src="img/bolinha-esmeralda.webp" alt="" loading="lazy"><span>Esmeralda</span></li>
-          <li><img src="img/bolinha-turquesa.webp" alt="" loading="lazy"><span>Turquesa</span></li>
-          <li><img src="img/bolinha-celeste.webp" alt="" loading="lazy"><span>Celeste</span></li>
-          <li><img src="img/bolinha-cobalto.webp" alt="" loading="lazy"><span>Cobalto</span></li>
-          <li><img src="img/bolinha-violeta.webp" alt="" loading="lazy"><span>Violeta</span></li>
-          <li><img src="img/bolinha-rosa.webp" alt="" loading="lazy"><span>Rosa</span></li>
-          <li><img src="img/bolinha-coral.webp" alt="" loading="lazy"><span>Coral</span></li>
-          <li><img src="img/bolinha-ameixa.webp" alt="" loading="lazy"><span>Ameixa</span></li>
-          <li><img src="img/bolinha-leite.webp" alt="" loading="lazy"><span>Leite</span></li>
-          <li><img src="img/bolinha-onix.webp" alt="" loading="lazy"><span>Ônix</span></li>
-          <li><img src="img/bolinha-cobre.webp" alt="" loading="lazy"><span>Cobre</span></li>
-          <li><img src="img/bolinha-menta.webp" alt="" loading="lazy"><span>Menta</span></li>
-        </ul>
+        <div class="vd-cor-destaque surge" aria-live="polite">
+          <img class="vd-cor-img" src="img/bolinha-rubi.webp" alt="" width="192" height="192">
+          <div><strong class="vd-cor-nome">Rubi</strong><span class="vd-cor-desenho">Desenho: Chama</span></div>
+        </div>
+        <ul class="vd-vitrine surge" aria-label="Cores das bolinhas"></ul>
       </div>
       <div class="vd-celular vd-lado surge" aria-hidden="true"><img src="img/tela-03.webp" alt="" loading="lazy"></div>
     </div>
@@ -122,6 +137,10 @@
           <p>Cada ilha tem luz, música e clima próprios: um ateliê de praia pela manhã, um forno de tijolo ao entardecer, uma estufa na neblina, uma cabana sob a aurora, uma capela de vitrais e muito mais. As estrelas das fases acendem, peça por peça, a oficina de cada ilha.</p>
         </div>
       </div>
+    </div>
+    <div class="envolve">
+      <p class="vd-ilhas-resumo surge"></p>
+      <ol class="vd-arquipelago" aria-label="As ilhas do arquipélago"></ol>
     </div>
   </section>
 
@@ -176,15 +195,45 @@
         <p>Tudo desenhado pelo próprio jogo: o vidro, as cáusticas e os desenhos dentro das bolinhas.</p>
       </div>
     </div>
-    <div class="vd-faixa surge">
-      <figure><img src="img/tela-01.webp" alt="Fase na Areia Clara com uma bolinha erguida" loading="lazy"></figure>
-      <figure><img src="img/tela-02.webp" alt="Tubo recebendo a rolha" loading="lazy"></figure>
-      <figure><img src="img/tela-03.webp" alt="As cores e seus desenhos" loading="lazy"></figure>
-      <figure><img src="img/tela-04.webp" alt="Mapa-vitral do arquipélago" loading="lazy"></figure>
-      <figure><img src="img/tela-05.webp" alt="Oficina acendendo uma peça" loading="lazy"></figure>
-      <figure><img src="img/tela-06.webp" alt="Fase com bolinhas foscas, cristais e selo" loading="lazy"></figure>
-      <figure><img src="img/tela-07.webp" alt="Coleção de estilos" loading="lazy"></figure>
-      <figure><img src="img/tela-08.webp" alt="Desafio diário" loading="lazy"></figure>
+    <div class="envolve vd-gal surge">
+      <div class="vd-gal-palco">
+        <div class="vd-gal-brilho" aria-hidden="true"></div>
+        <button type="button" class="vd-gal-seta ant" aria-label="Tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="vd-celular vd-gal-cel">
+          <div class="vd-gal-tela">
+            <img class="vd-gal-img atual" src="img/tela-01.webp" alt="Areia Clara: a primeira ilha, de manhã na praia">
+            <img class="vd-gal-img" src="img/tela-01.webp" alt="" aria-hidden="true">
+          </div>
+        </div>
+        <button type="button" class="vd-gal-seta prox" aria-label="Próxima tela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="vd-gal-lado">
+        <div class="vd-gal-legenda" aria-live="polite">
+          <span class="vd-gal-num">1 / 8</span>
+          <h3>Areia Clara</h3>
+          <p>A primeira ilha, de manhã na praia. A bolinha erguida brilha e espera o próximo toque.</p>
+        </div>
+        <ol class="vd-gal-miniaturas" aria-label="Escolha uma tela">
+        <li><button type="button" aria-label="Areia Clara"><img src="img/tela-01.webp" alt="" loading="lazy"><i class="vd-gal-prog" aria-hidden="true"></i></button></li>
+        <li><button type="button" aria-label="Forno"><img src="img/tela-02.webp" alt="" loading="lazy"><i class="vd-gal-prog" aria-hidden="true"></i></button></li>
+        <li><button type="button" aria-label="As cores e seus desenhos"><img src="img/tela-03.webp" alt="" loading="lazy"><i class="vd-gal-prog" aria-hidden="true"></i></button></li>
+        <li><button type="button" aria-label="O mapa-vitral"><img src="img/tela-04.webp" alt="" loading="lazy"><i class="vd-gal-prog" aria-hidden="true"></i></button></li>
+        <li><button type="button" aria-label="A oficina"><img src="img/tela-05.webp" alt="" loading="lazy"><i class="vd-gal-prog" aria-hidden="true"></i></button></li>
+        <li><button type="button" aria-label="Novidades misturadas"><img src="img/tela-06.webp" alt="" loading="lazy"><i class="vd-gal-prog" aria-hidden="true"></i></button></li>
+        <li><button type="button" aria-label="Coleção"><img src="img/tela-07.webp" alt="" loading="lazy"><i class="vd-gal-prog" aria-hidden="true"></i></button></li>
+        <li><button type="button" aria-label="Desafio diário"><img src="img/tela-08.webp" alt="" loading="lazy"><i class="vd-gal-prog" aria-hidden="true"></i></button></li>
+        </ol>
+      </div>
+      <ol class="vd-gal-dados" hidden>
+        <li data-tela="img/tela-01.webp"><strong>Areia Clara</strong><span>A primeira ilha, de manhã na praia. A bolinha erguida brilha e espera o próximo toque.</span></li>
+        <li data-tela="img/tela-02.webp"><strong>Forno</strong><span>Tubos de cobre ao entardecer, altos e curtos. Tubo completo ganha a rolha e acende.</span></li>
+        <li data-tela="img/tela-03.webp"><strong>As cores e seus desenhos</strong><span>Chama, sol, estrela, folha, galáxia… Cada cor tem o próprio desenho girando dentro do vidro.</span></li>
+        <li data-tela="img/tela-04.webp"><strong>O mapa-vitral</strong><span>O arquipélago é um grande vitral: cada ilha numa janela, com as fases e as estrelas conquistadas.</span></li>
+        <li data-tela="img/tela-05.webp"><strong>A oficina</strong><span>As estrelas acendem as peças da oficina, uma a uma, e cada peça acesa dá contas de vidro.</span></li>
+        <li data-tela="img/tela-06.webp"><strong>Novidades misturadas</strong><span>No Vitral, bolinhas foscas, cristais de gelo e selos aparecem juntos na mesma fase.</span></li>
+        <li data-tela="img/tela-07.webp"><strong>Coleção</strong><span>Estilos de bolinha, tubos, rolhas e cenários para deixar o jogo do seu jeito.</span></li>
+        <li data-tela="img/tela-08.webp"><strong>Desafio diário</strong><span>Uma fase nova por dia, com calendário, série de dias seguidos e prêmio do mês.</span></li>
+      </ol>
     </div>
   </section>
 
@@ -232,6 +281,8 @@
   </div>
 </footer>
 
+<script src="dados.js"></script>
+<script src="pagina.js"></script>
 <script src="../site.js"></script>
 </body>
 </html>

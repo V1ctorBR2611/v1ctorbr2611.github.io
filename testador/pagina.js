@@ -1,6 +1,10 @@
 // Torne-se um testador: o formulário monta a mensagem do WhatsApp já com o e-mail digitado.
 (function () {
   'use strict';
+  // ícones dos jogos em teste distribuídos no anel, seja quantos forem
+  var icones = document.querySelectorAll('.tt-icones li');
+  Array.prototype.forEach.call(icones, function (li, i) { li.style.setProperty('--i', i); li.style.setProperty('--n', icones.length); });
+
   var NUMERO = '5521994460236';
   var form = document.querySelector('.tt-form');
   var campo = document.getElementById('tt-email');

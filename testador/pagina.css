@@ -26,13 +26,10 @@
 .tt-icones::before, .tt-icones::after { content: ""; position: absolute; border-radius: 50%; border: 1px dashed rgba(62, 224, 143, .3); }
 .tt-icones::before { inset: 12%; animation: tt-girar 40s linear infinite; }
 .tt-icones::after { inset: 34%; border-style: solid; border-color: rgba(62, 224, 143, .18); background: radial-gradient(circle, rgba(62, 224, 143, .22), transparent 70%); }
-.tt-icones li { position: absolute; width: 25%; translate: -50% -50%; animation: tt-flutuar 5s ease-in-out infinite; }
+.tt-icones li { position: absolute; width: 23%; translate: -50% -50%; animation: tt-flutuar 5s ease-in-out infinite; }
 .tt-icones img { width: 100%; border-radius: 24%; box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
-.tt-icones li:nth-child(1) { left: 50%; top: 12%; }
-.tt-icones li:nth-child(2) { left: 86%; top: 38%; animation-delay: -1s; }
-.tt-icones li:nth-child(3) { left: 72%; top: 82%; animation-delay: -2s; }
-.tt-icones li:nth-child(4) { left: 28%; top: 82%; animation-delay: -3s; }
-.tt-icones li:nth-child(5) { left: 14%; top: 38%; animation-delay: -4s; }
+/* posição no anel calculada pela quantidade de jogos (--i e --n vêm do pagina.js) */
+.tt-icones li { --a: calc(var(--i, 0) / var(--n, 1) * 1turn); left: calc(50% + 38% * sin(var(--a))); top: calc(50% - 38% * cos(var(--a))); animation-delay: calc(var(--i, 0) * -1s); }
 @keyframes tt-girar { to { rotate: 1turn; } }
 @keyframes tt-flutuar { 50% { transform: translateY(-10px); } }
 
