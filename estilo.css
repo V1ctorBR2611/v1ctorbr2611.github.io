@@ -463,6 +463,42 @@ footer.rodape a:hover { color: var(--texto); }
 .card-brumorre img:first-child { rotate: -5deg; } .card-brumorre img:last-child { rotate: 5deg; }
 .card-brumorre img:nth-child(2) { position: absolute; left: 50%; bottom: 4%; translate: -50% 0; z-index: 2; width: 34% !important; aspect-ratio: 1; border: 0; border-radius: 0; margin: 0; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(42,17,69,.5)); }
 
+/* --- Slide do Vidrilha: petróleo profundo com bokeh âmbar, dois celulares e bolinhas de vidro (retratos do shader) --- */
+.s-vidrilha { background: radial-gradient(60% 70% at 62% 24%, rgba(255,154,46,.26), transparent 70%), radial-gradient(90% 90% at 60% 20%, #2a6a70 0%, #174752 36%, #0c2e37 68%, #071a20 100%); }
+.s-vidrilha::after { background: linear-gradient(90deg, rgba(7,26,32,.85) 0%, rgba(7,26,32,.45) 32%, transparent 58%), linear-gradient(0deg, rgba(7,26,32,.7) 0%, transparent 28%); }
+.s-vidrilha .bokeh { inset: 0; --z: 0; --anim: aparecer; }
+.s-vidrilha .bokeh i { position: absolute; border-radius: 50%; aspect-ratio: 1; opacity: .5; background: radial-gradient(circle, rgba(255,226,166,.95), rgba(255,196,107,.6) 55%, rgba(255,154,46,.4) 82%, transparent); animation: flutuar 9s ease-in-out infinite alternate; }
+.s-vidrilha .bokeh i:nth-child(1) { left: 50%; top: 8%; width: clamp(80px, 11vw, 180px); }
+.s-vidrilha .bokeh i:nth-child(2) { left: 70%; top: 4%; width: clamp(40px, 5vw, 80px); animation-delay: -3s; }
+.s-vidrilha .bokeh i:nth-child(3) { right: 4%; top: 22%; width: clamp(60px, 8vw, 130px); animation-delay: -5s; opacity: .4; }
+.s-vidrilha .bokeh i:nth-child(4) { left: 40%; top: 46%; width: clamp(24px, 3vw, 48px); animation-delay: -2s; opacity: .35; }
+.s-vidrilha .bokeh i:nth-child(5) { right: 18%; bottom: 14%; width: clamp(60px, 7vw, 120px); opacity: .22; background: radial-gradient(circle, rgba(159,245,234,.6), rgba(76,201,192,.25) 80%, transparent); }
+.s-vidrilha .palco { position: absolute; z-index: 3; pointer-events: none; aspect-ratio: 1.15; right: 3vw; bottom: max(7vh, 84px); width: min(52vw, 96vh, 100vw - 480px); }
+.s-vidrilha .palco .camada { --z: 0; }
+.s-vidrilha .cel { width: 36%; aspect-ratio: 1080 / 1920; border-radius: 26px; padding: 7px; background: linear-gradient(160deg, #2f8f8a, #0e2730 55%, #164a52);
+  box-shadow: 0 0 0 3px #0e2730, 0 30px 60px rgba(2,14,18,.5), 0 0 40px rgba(255,196,107,.25); }
+.s-vidrilha .cel img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+.s-vidrilha .cel-1 { right: 12%; top: 0; rotate: 5deg; --anim: da-direita; --d: .1s; }
+.s-vidrilha .cel-2 { right: 48%; top: 9%; rotate: -7deg; --anim: de-baixo; --d: .25s; }
+.s-vidrilha .bola { --anim: surgir; }
+.s-vidrilha .bola img { filter: drop-shadow(0 16px 18px rgba(2,14,18,.5)); animation: flutuar 4s ease-in-out infinite; }
+.s-vidrilha .b1 { right: -2%; bottom: 14%; width: 22%; --d: .45s; }
+.s-vidrilha .b2 { left: 6%; bottom: 0; width: 14%; --d: .55s; } .s-vidrilha .b2 img { animation-duration: 3.1s; }
+.s-vidrilha .b3 { left: 44%; top: -4%; width: 11%; --d: .65s; } .s-vidrilha .b3 img { animation-duration: 3.6s; animation-delay: -1s; }
+@media (max-aspect-ratio: 1/1) {
+  .s-vidrilha .palco { aspect-ratio: 1.1; right: auto; bottom: auto; left: 50%; translate: -50% 0; top: max(60px, 7svh); width: max(76vw, min(100vw, (100svh - 470px) * 1.1, 50svh * 1.1)); }
+  .s-vidrilha::after { background: linear-gradient(0deg, rgba(7,26,32,.94) 0%, rgba(7,26,32,.75) 36%, transparent 62%); }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 540px) {
+  .s-vidrilha .palco { width: min(100vw - 46vw - 40px, (100svh - 110px) * 1.15); bottom: 56px; }
+}
+/* Cartão de destaque do Vidrilha: dois celulares no petróleo e uma bolinha de vidro no meio */
+.card-vidrilha { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 4%; padding-top: 6%;
+  background: radial-gradient(70% 60% at 50% 20%, rgba(255,154,46,.3), transparent 70%), linear-gradient(180deg, #2a6a70, #0c2e37 60%, #071a20) !important; }
+.card-vidrilha img { width: 30% !important; height: auto !important; aspect-ratio: 1080 / 1920; object-fit: cover; border-radius: 12px; border: 4px solid #0e2730; margin-bottom: -16%; }
+.card-vidrilha img:first-child { rotate: -5deg; } .card-vidrilha img:last-child { rotate: 5deg; }
+.card-vidrilha img:nth-child(2) { position: absolute; left: 50%; bottom: 10%; translate: -50% 0; z-index: 2; width: 26% !important; aspect-ratio: 1; border: 0; border-radius: 0; margin: 0; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(2,14,18,.5)); }
+
 /* --- Convite para testar (página inicial) --- */
 .convite-teste { display: flex; align-items: center; gap: 24px; margin-top: 40px; padding: 24px 28px; border-radius: var(--raio);
   background: radial-gradient(80% 140% at 0% 50%, rgba(62,224,143,.18), transparent 70%), var(--cartao); border: 1px solid rgba(62,224,143,.28); }
