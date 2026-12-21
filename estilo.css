@@ -499,6 +499,37 @@ footer.rodape a:hover { color: var(--texto); }
 .card-vidrilha img:first-child { rotate: -5deg; } .card-vidrilha img:last-child { rotate: 5deg; }
 .card-vidrilha img:nth-child(2) { position: absolute; left: 50%; bottom: 10%; translate: -50% 0; z-index: 2; width: 26% !important; aspect-ratio: 1; border: 0; border-radius: 0; margin: 0; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(2,14,18,.5)); }
 
+/* --- Slide do Hookline GP: noite azul-petróleo com raios de luz, a engrenagem-halo de latão e duas telas deitadas --- */
+.s-hookline { background: radial-gradient(55% 65% at 68% 46%, rgba(31,208,240,.28), transparent 70%), radial-gradient(90% 90% at 60% 40%, #15404e 0%, #0c2a36 40%, #071820 72%, #03090d 100%); }
+.s-hookline::after { background: linear-gradient(90deg, rgba(3,9,13,.85) 0%, rgba(3,9,13,.45) 32%, transparent 58%), linear-gradient(0deg, rgba(3,9,13,.75) 0%, transparent 28%); }
+.s-hookline .raios { inset: -50% -20% -50% 20%; --z: 0; --anim: aparecer; opacity: .6;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(134,241,255,.08) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 60%); mask-image: radial-gradient(circle, #000 10%, transparent 60%); }
+.s-hookline .palco { position: absolute; z-index: 3; pointer-events: none; aspect-ratio: 1.45; right: 3vw; bottom: max(8vh, 90px); width: min(56vw, 100vh, 100vw - 480px); }
+.s-hookline .palco .camada { --z: 0; }
+.s-hookline .eng { left: 26%; top: 2%; width: 56%; --anim: surgir; opacity: .85; }
+.s-hookline .eng img { animation: gira-eng 40s linear infinite; filter: drop-shadow(0 0 40px rgba(31,208,240,.35)); }
+@keyframes gira-eng { to { transform: rotate(1turn); } }
+.s-hookline .tela { border-radius: 16px; padding: 5px; background: linear-gradient(160deg, #3a3020, #0a212b 40%, #123441);
+  box-shadow: 0 0 0 2px #b96914, 0 0 0 4px #1d0c02, 0 30px 60px rgba(0,0,0,.55); }
+.s-hookline .tela img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.s-hookline .tela-1 { right: 0; top: 22%; width: 70%; rotate: 3deg; --anim: da-direita; --d: .1s; }
+.s-hookline .tela-2 { left: 0; top: 4%; width: 50%; rotate: -6deg; --anim: de-baixo; --d: .25s; opacity: .92; }
+.s-hookline .icone-jogo { left: 6%; bottom: 0; width: 22%; --anim: surgir; --d: .5s; }
+.s-hookline .icone-jogo img { border-radius: 22%; box-shadow: 0 0 0 3px #b96914, 0 20px 40px rgba(0,0,0,.55), 0 0 40px rgba(31,208,240,.3); animation: flutuar 4s ease-in-out infinite; }
+@media (max-aspect-ratio: 1/1) {
+  .s-hookline .palco { aspect-ratio: 1.3; right: auto; bottom: auto; left: 50%; translate: -50% 0; top: max(64px, 8svh); width: max(84vw, min(100vw, (100svh - 470px) * 1.3, 50svh * 1.3)); }
+  .s-hookline::after { background: linear-gradient(0deg, rgba(3,9,13,.94) 0%, rgba(3,9,13,.75) 36%, transparent 62%); }
+  .s-hookline .icone-jogo { display: none; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 540px) {
+  .s-hookline .palco { width: min(100vw - 46vw - 40px, (100svh - 110px) * 1.45); bottom: 56px; }
+}
+/* Cartão de destaque do Hookline: a Festa no cais deitada */
+.card-hookline { position: relative; display: grid; place-items: center; padding: 8% 7% 0;
+  background: radial-gradient(70% 60% at 50% 30%, rgba(31,208,240,.3), transparent 70%), linear-gradient(180deg, #15404e, #0c2a36 60%, #071820) !important; }
+.card-hookline img:first-child { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 3px solid #b96914; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+
 /* --- Convite para testar (página inicial) --- */
 .convite-teste { display: flex; align-items: center; gap: 24px; margin-top: 40px; padding: 24px 28px; border-radius: var(--raio);
   background: radial-gradient(80% 140% at 0% 50%, rgba(62,224,143,.18), transparent 70%), var(--cartao); border: 1px solid rgba(62,224,143,.28); }
